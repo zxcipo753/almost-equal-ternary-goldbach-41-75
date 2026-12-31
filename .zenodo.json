@@ -1,0 +1,19 @@
+{
+  "title": "Vinogradov's Three-Primes Theorem with Almost Equal Summands Above 41/75",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-31",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "For every fixed θ > 41/75, every sufficiently large odd integer N can be written as N = p₁ + p₂ + p₃ with primes pᵢ satisfying |pᵢ − N/3| ≤ N^θ, improving unconditionally on the threshold 11/20 of Matomäki, Maynard and Shao (2017). We apply the large-values estimate of Guth and Maynard (2026) to products of Dirichlet polynomials arising from two different sieve weights. For the lower bound, the estimates leave boundary products with six or eight active factors. A signed lower sieve weight cancels these products coefficient by coefficient before absolute values are taken. For the upper bound, we construct a majorant whose Fourier transform can be estimated using mean values on translated time intervals. A self-contained local transference argument on compact abelian groups then converts the two estimates into a representation of each odd target. The required relative density exceeds 1/3 on each fixed subinterval and residue class after the small primes have been removed. Exact rational enclosures of the sieve integrals certify the strict density inequality. A comparison for five equal factors explains why the large-values argument requires a strict inequality at the exponent 41/75."
+}

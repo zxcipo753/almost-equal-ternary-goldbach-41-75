@@ -1,0 +1,1404 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=158mm,textheight=242mm,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Vinogradov's Three-Primes Theorem with Almost Equal Summands Above 41/75},
+  pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newtheorem*{corollary}{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+
+\title{Vinogradov's Three-Primes Theorem with\\Almost Equal Summands Above \(41/75\)}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.}}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed $\theta>41/75$, every sufficiently large odd integer $N$
+can be written as $N=p_1+p_2+p_3$ with primes $p_i$ satisfying
+$|p_i-N/3|\le N^\theta$, improving unconditionally on the threshold
+$11/20$ of Matom\"aki, Maynard and Shao (2017).
+We apply the large-values estimate of Guth and Maynard (2026) to
+products of Dirichlet polynomials arising from two different sieve
+weights. For the lower bound, the estimates leave boundary products
+with six or eight active factors. A signed lower sieve weight cancels
+these products coefficient by coefficient before absolute values are
+taken. For the upper bound, we construct a majorant whose Fourier
+transform can be estimated using mean values on translated time
+intervals. A self-contained local transference argument on compact
+abelian groups then converts the two estimates into a representation
+of each odd target. The required relative density exceeds $1/3$ on
+each fixed subinterval and residue class after the small primes have
+been removed. Exact rational enclosures of the sieve integrals
+certify the strict density inequality. A comparison for five equal
+factors explains why the large-values argument requires a strict
+inequality at the exponent $41/75$.
+\end{abstract}
+
+\section{Statement and strategy}\label{sec:1}
+
+\begin{theorem}\label{thm:main}
+For every fixed $\theta>41/75$ and every sufficiently large odd integer
+$N$, there exist primes $p_1,p_2,p_3$ such that
+\[
+ N=p_1+p_2+p_3,\qquad |p_i-N/3|\le N^\theta\quad(1\le i\le3).
+\]
+\end{theorem}
+
+Matom\"aki, Maynard and Shao \cite[Theorem~1.1]{MMS} proved this
+assertion for $\theta>11/20$. For instance, $\theta=547/1000$ lies
+strictly between the two thresholds. Their transference theorem
+\cite[Theorem~2.1]{MMS} separates a lower bound for primes in
+progressions from a Fourier estimate for a majorant. We retain this
+distinction. The difficulty in shortening the interval is to obtain
+both estimates with compatible constants. In particular, the
+zero-density estimate of \cite{GM} alone would give a weaker exponent, as the
+calculation in Section~\ref{sec:2} shows. We use the large-values
+estimate \eqref{eq:LV} directly and assume no hypothesis on the
+location of zeros.
+
+To place the exponent $41/75$ in context, the five-factor barrier
+of five polynomials of length $X^{1/5+o(1)}$ on the $3/4$-line was
+already identified by Matom\"aki and Ter\"av\"ainen
+\cite[\S2.1]{MT23} in their study of the M\"obius function in all
+short intervals. Applying Guth and Maynard's Theorem~1.1 to that
+five-factor model, Fabbian \cite[\S\S1.4, 5]{Fabbian} independently
+derived the same boundary crossings $(9/4,3/4)$ and $(34/15,11/15)$
+(corresponding in our variables below to $(\tau,B)=(9/20,1/4)$ and
+$(34/75,4/15)$) and established M\"obius and Liouville cancellation
+for $\theta>41/75$, while noting in \cite[Remark~6.2]{Fabbian} that
+six-factor configurations obstruct the corresponding prime estimate
+at $17/30$. Subsequent trilinear and short-interval works
+\cite{MPPTW,PW} treat higher uniformity for primes at $3/5+\epsilon$,
+M\"obius and semiprime sums at $19/35+\epsilon$, and linear twists
+at $0.58+\epsilon$, without treating centered ternary representations
+of primes below $11/20$. The new work required here for Theorem~\ref{thm:main}
+consists of constructing a signed lower weight that cancels the
+surviving six- and eight-factor boundary products without losing the
+density margin, pairing it with a compatible Fourier majorant
+estimable on translated time windows, and carrying out a self-contained
+compact-group local transference argument at relative threshold $1/3$.
+None of the 2026 preprints cited above for comparison enters as an
+input to our proof.
+
+A simple example explains why two different estimates are needed. Six factors
+of length $X^{1/6}$ split into two groups of length $X^{1/2}$. The
+Cauchy--Schwarz inequality and the mean-value theorem bound the
+contribution of these two groups but leave no logarithmic saving.
+Yet the same six factors occur with opposite signs
+in the logarithm of a rough-number series and in a suitably weighted
+product of five logarithms. This observation leads to a signed lower bound.
+
+The upper bound has a different purpose. It must have small additive
+Fourier coefficients away from the expected rational frequencies. Its
+construction leaves room for one short factor on each side of a bilinear
+split. This is particularly useful for Mellin integrals centred at
+large height, where a fourth moment taken from the origin can be
+too large.
+
+Here and throughout $e(t)=\exp(2\pi i t)$, $L=\log X$ and
+\[
+ \begin{gathered}
+ 41/75<\theta<11/20,\qquad H=X^\theta,\qquad 1-\theta<\tau<34/75,\\
+ b_0=.45335,\qquad z=.09325,\qquad y=.226,\qquad \eta=10^{-6}.
+ \end{gathered}
+\]
+All terminating decimals denote exact rationals. The upper restriction
+on $\theta$ loses nothing by monotonicity. The parameter $\tau$ is fixed
+after $\theta$. No uniformity as $\theta\downarrow41/75$ is claimed.
+Constants in estimates can be ineffective. In particular no assertion about a numerical starting
+value of $N$ is intended.
+
+The local density condition is $3\alpha^->\alpha^+$. In the ratio
+$\alpha^-/\alpha^+$, the numerator bounds the prime density from below
+in every fixed relative subinterval of each required reduced residue
+class, and the denominator is the mass of a Fourier majorant. Both are
+in units of $1/\log X$. The distinction between local and global density
+matters here. Shao's sharp threshold $5/8$ in \cite{Shao} concerns
+the lower relative density of a subset of the primes. Our ratio is
+less than $5/8$, but the local information allows the threshold $1/3$,
+as in \cite{MMS}. Section~\ref{sec:10} gives a self-contained transference
+argument using compact groups, following the general approach to
+transference in the primes initiated by Green \cite{Green}.
+
+Sections~\ref{sec:3}--\ref{sec:4} construct the weights and separate their variables.
+Section~\ref{sec:5} isolates the exponent constraint that governs the length
+of the interval. Sections~\ref{sec:6}--\ref{sec:8} give the analytic estimates for the
+two weights, and Section~\ref{sec:9} establishes the strict density inequality.
+The companion script \texttt{verify.py} checks only the finite
+identities, inequalities and integral enclosures specified below.
+Section~\ref{sec:11} records a consequence for centred intervals.
+
+\section{Analytic inputs and the direct density calculation}\label{sec:2}
+
+We use Guth and Maynard's large-values estimate
+\cite[Theorem~1.1]{GM}. Let $T\ge1$, $V>0$, let $|a_n|\le1$ for
+$M<n\le2M$, and let $\mathcal T$ be a $1$-spaced subset of an interval
+of length $T$. If $|\sum_{M<n\le2M} a_n n^{it}|\ge V$ on $\mathcal T$, then
+\begin{equation*}\tag{LV}\label{eq:LV}
+ |\mathcal T|\ll_\epsilon (MT)^\epsilon
+ \left(M^2V^{-2}+M^{18/5}V^{-4}+TM^{12/5}V^{-4}\right).
+\end{equation*}
+Only the case $2\le M\le T$ with $M$ a fixed positive power of $X$
+is needed; for non-integral $M$ one takes $N=\lceil M\rceil$ and pads
+the coefficients by zeros (with $a_M=0$ when $M$ is integral), and any
+short interval can be padded to length $T$. Translating $[0,T]$ to
+$[t_0,t_0+T]$ is absorbed by the change of coefficients
+$a_n\mapsto a_n n^{it_0}$, since $|a_n n^{it_0}|=|a_n|\le1$.
+When $M>T$ the ordinary mean square suffices. Constants in a dyadic
+length, finitely many dyadic subintervals, and coefficients bounded by
+a fixed divisor function cost $X^{o(1)}$ here; whenever a case split on
+$V$ is performed below, it is taken after divisor normalization. This
+last convention will be used \emph{only} in arguments with a strict power saving.
+
+For comparison, let $N(\sigma,T)$ count the zeros of the Riemann
+zeta function with real part at least $\sigma$ and imaginary part
+of modulus at most $T$. Under an estimate $N(\sigma,T)\ll T^{A(1-\sigma)+o(1)}$,
+the absolute-value explicit-formula calculation at $T=X^{1-\theta+o(1)}$
+gives a relative exponent
+\[
+ (1-\sigma)\{A(1-\theta)-1\}.
+\]
+At the value $A=30/13$ from \cite[Theorem~1.2]{GM} the cutoff is
+$17/30$, and the expression in braces at $\theta=41/75$ is $3/65>0$.
+It remains positive throughout the range of interest. Even the
+pointwise coefficient $15/(3+5\sigma)$ from \cite[(1.4)]{GM} meets
+$30/13$ at $\sigma=7/10$. Thus the direct zero-density bound of
+\cite{GM} does not yield $\theta<11/20$; our proof uses simultaneous
+large values of the factors of a Dirichlet polynomial and does not
+require a zero-density theorem.
+
+The improvement over the classical estimates is needed in a restricted
+range. If $V\le M^{7/10}$, ordinary mean square supplies
+$M^2 V^{-2}+TM V^{-2}$ up to log factors, and
+$MV^{-2}\le M^{12/5}V^{-4}$. If $V\ge M^{4/5}$, the classical
+Montgomery--Hal\'asz--Huxley estimate \cite{GM,Hux,Mont} gives
+$M^2V^{-2}+TM^4V^{-6}$ up to log factors. This
+suffices, since $M^4V^{-6}\le M^{12/5}V^{-4}$. For the intervening
+values one can enlarge $T$ to $\max(T,M^{6/5})$ because the extra term
+is then at most $M^{18/5}V^{-4}$. In the proof below it would thus
+suffice to have~\eqref{eq:LV} for $M^{7/10}<V<M^{4/5}$ and $T\ge M^{6/5}$.
+
+We record the classical estimates in the forms we shall use.
+
+\smallskip\noindent\textit{Mean values.}
+The Dirichlet polynomial mean-value theorem \cite{Mont} gives a bound
+  $O((T+M)\log(2M)\sum |c_n|^2)$ for the sum of squares on 1-spaced
+points over any interval of length $T$ for $n\asymp M$. The harmless
+logarithm allows passage from integrals to points by differentiation.
+For $|c_n|\le d_j(n)/M$ the sum of squared coefficients is
+  $\ll M^{-1}L^{O_j(1)}$. Here $d_j$ is the ordered $j$-fold divisor
+function. These estimates also follow from the mean-value inequality
+and $d_j^2\le d_{j^2}$.
+
+\smallskip\noindent\textit{Fourth moments.}
+The classical fourth-moment bound for Dirichlet $L$-functions on the line of real part $1/2$,
+for characters of modulus $q\le L^D$, is
+  $\int_{-T}^T |L(1/2+it,\chi)|^4dt\ll_{D,\epsilon} (T+1)X^\epsilon$
+for $2\le T\le X^2$. This weak version follows from the
+approximate functional equation \cite{IK} on dyadic height intervals, squaring
+each sum of length $\ll(q(T+1))^{1/2}X^{o(1)}$ and applying the
+mean-value theorem. Variable endpoints can be handled by dyadic
+maximal partial sums, with logarithmic loss. Imprimitive Euler factors
+cost $X^{o(1)}$.
+
+\smallskip\noindent\textit{Twisted prime sums.}
+We use the Vinogradov--Korobov zero-free region for Dirichlet
+$L$-functions \cite{Khale} for polylogarithmic moduli at large height
+(treating $q\in\{1,2\}$ by inducing to modulus $3$ or $4$ and restoring
+the finitely many nonvanishing Euler factors near $1$)
+and the Siegel--Walfisz theorem \cite{Davenport} at small height.
+The specific high-frequency consequence
+is, for every $D,F$, uniformly for $q\le L^D$,
+  $L^{E}\le |v|\le X^3$ with $E$ sufficiently large in terms of $D,F$,
+  \begin{equation}\label{eq:1}
+ \sup_{I\subset [P,2P]}\left|\sum_{p\in I}
+      \chi(p)p^{-1-iv}\right|\ll_{D,F} L^{-F},
+      \qquad \exp(L^{9/10})\le P\le 3X.
+\end{equation}
+To recall the deduction, in a dyadic height range of order $|v|$
+the classical zero-free width for $q\le L^D$ is at least
+  $c_D L^{-2/3}(\log L)^{-1}$, with a polynomial in $L$ bound on
+  $L'/L$ in half that width. In truncated Perron for $-L'/L(s+iv,\chi)$
+one can take height $L^K$ with $K$ as large as needed and $E>K+2$.
+On the shifted line the saving is
+  $\exp(-c_D L^{9/10-2/3}/\log L)$, the horizontal pieces cost
+  $O(P L^{O_D(1)-K})$ before normalization. The elementary Perron error
+with $\Lambda(n)\le\log n$ is $O(P L^{O(1)-K}+L^{O(1)})$.
+Subtraction, removal of higher prime powers and partial summation
+give~\eqref{eq:1}. At $|v|\le L^E$, Siegel--Walfisz and partial summation give
+any prescribed log saving on replacing prime sums over $p\ge X^\eta$
+by the principal-character integral $du/\log u$.
+
+\smallskip\noindent\textit{Derivative estimates.}
+We also use the classical van der Corput derivative tests \cite{GK}. On a smooth
+dyadic interval $m\asymp M=X^{a+o(1)}$, $a>0$, and
+  $X^{d}\le |v|\le X^3$, $d>0$, the normalized sum with phase
+  $m^{-iv}$ and twist $\chi(m)$ is $O(X^{-c(a,d)})$. Indeed on each
+progression modulo $q\le L^D$, the derivative of order $j$ has size
+  $\asymp |v|(q/M)^j$. A fixed $j\ge2$ with $ja>4$ in the derivative
+test gives a power saving, since this size is power small and its
+product with $(M/q)^j$ is power large. Partial summation handles
+the amplitude. The same holds without a character and with sharp
+endpoints. When $|v|q\ll M X^{-d}$ and the dyadic weight is smooth,
+Poisson summation on the progressions gives
+  $O_J((1+|v|)^{-J}+X^{-J})$ after increasing the number of integrations
+by parts. The zero frequency is the ordinary Mellin transform.
+
+The next sections apply these estimates to products, keeping track of the shifts and logarithmic losses.
+
+\section{Two weights}\label{sec:3}
+
+We use Dirichlet convolution with identity $\mathbf e_1$ in Sections~\ref{sec:3}--\ref{sec:8}.
+For background on sieve weights and the decomposition of prime sums
+into products, see \cite{Harman,HB82}. Here the coefficients of the
+decomposition will matter, so we work with a formal logarithm. Put
+\[
+ R(n)=1_{p\mid n\Rightarrow p>X^\eta},\qquad D_0=R-\mathbf e_1,
+ \qquad P=\sum_{j\ge1}(-1)^{j-1}D_0^{*j}/j .
+\]
+This formal logarithm is supported on $p^a$ for $p>X^\eta$ and has
+value $1/a$ there. All expansions on $n\asymp X$ have bounded length
+depending only on $\eta$. This convention permits an exact cancellation
+before applying estimates.
+
+Let $\epsilon_0=10^{-8}$. For $k=6,8$, let $f_k$ be smooth, valued
+in $[0,1]$, supported inside the indicated outer interval and equal to 1
+on the indicated inner interval.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$k$ & Outer & Inner \\
+\midrule
+6 & $(.128-\epsilon_0,.1745+\epsilon_0)$ & $[.128,.1745]$ \\
+8 & $(.118-\epsilon_0,.126+\epsilon_0)$ & $[.118,.126]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With $f_kP$ meaning $f_k(\log n/L)P(n)$ the lower weight is
+\begin{equation}\label{eq:2}
+ A^- = P-\sum_{k=6,8}\frac2k (f_kP)^{*(k-2)}*P .
+\end{equation}
+It is at most the prime indicator except at higher prime powers. Their
+total contribution is $O(\sqrt X L)$ on $n\asymp X$. A signed lower
+weight suffices, since only the nonnegative prime indicator will enter
+transference. In fact $\min(1_{\mathbb P},\max(0,A^-))=1_{\mathbb P}$
+on this interval. Each prime receives weight 1 and admits none of the
+product factorizations in the two correction terms.
+
+For the upper bound take smooth functions $g,h$ of the integer variable,
+valued in $[0,1]$. Let $g$ equal 1 through $X^z$ and vanish from $2X^z$
+onwards. Let $h$ vanish outside $[2X^z,X^y]$ and equal 1 on
+$[4X^z,X^y/2]$. Smooth fixed dilates give bounded logarithmic derivatives
+of every fixed order (derivatives in $\log n$). Let $s_1=.453$,
+$s_0=s_1-\epsilon_0$ and let $\ell$ be smooth with values in $[0,1]$,
+equal to 1 below $s_0$ and zero above $s_1$. Write $\ell_X(r)=
+\ell(\log r/L)$. For $j=1,2,3$ let $E_j(n)$ denote the sum of
+$\prod_{i=1}^j h(p_i)$ over $p_1<\cdots<p_j$ dividing $n$, with
+the extra factor $\ell_X(p_1p_2p_3)$ in $E_3$ only. Put
+\[
+ U(n)=R(n)\prod_{p\mid n}(1-g(p))
+       \left(1-E_1(n)+E_2(n)-\tfrac3{10} E_3(n)\right).
+\]
+At most ten primes in the support of $h$ divide $n\asymp X$, since
+$11z>1$. For $0\le j\le10$ the quantity
+$1-j+\binom j2-\frac3{10}\binom j3$ is nonnegative. For $j\ge3$
+it is $(j-1)(j-2)(1-j/10)/2$. Averaging over independent selections
+with probabilities $h(p)$ proves nonnegativity of the bracket, since
+the extra cutoff can only reduce the subtraction. Thus $U\ge1_{\mathbb P}$
+on the interval in question. The convolution used to estimate it is
+\begin{equation}\label{eq:3}
+ A^+=R*\left(\sum_{j\ge0}\frac{(-1)^j}{j!}(gP)^{*j}\right)
+ *\left(\mathbf e_1-hP+\tfrac12(hP)^{*2}
+                -\tfrac1{20}\ell_X\cdot (hP)^{*3}\right).
+\end{equation}
+The dot is pointwise multiplication after forming the triple convolution.
+For squarefree $n$ these agree by assigning its primes to the factors.
+Both vanish off the support of $R$ and both are $O_\eta(1)$ on $n\asymp X$.
+On any interval of length $O(H)$ there, the discrepancy is bounded in
+absolute sum by
+\begin{equation}\label{eq:4}
+ O_\eta\left(\sum_{X^\eta<p\ll\sqrt X}(H/p^2+1)\right)
+     \ll_\eta H X^{-\eta}+\sqrt X .
+\end{equation}
+Hence $U$ is the actual majorant, including at the exceptional integers.
+
+\section{Separating the factors of a rough number}\label{sec:4}
+
+This section supplies details needed both for the powers of $D_0$ and for
+the unrestricted $R$ in~\eqref{eq:3}. In all estimates involving a polynomial
+the variable is $1+it$, and a character of modulus $q\le L^D$ may be
+inserted throughout. Products are restricted to $n\asymp X$ by a smooth
+outer cutoff $b(n/X)$, identically 1 near 1 in its argument. Its support
+can be taken inside $(1/2,2)$.
+
+For one rough variable $r$ the identity is
+\[
+ R(r)=\sum_{dm=r}\mu(d)1_{P^+(d)\le X^\eta}.
+\]
+Here $P^+(1)=1$. In $D_0$ the condition $r>1$ may be imposed by a smooth
+factor zero up to $X^\eta/2$ and one above $X^\eta$, since $R$ vanishes
+in the intervening gap. The free variable $m$ receives a smooth dyadic
+partition. The squarefree integer $d$ is split in decreasing prime order,
+ending a block on first reaching $X^{4\eta}$ and continuing with the
+next prime. A full block has size between $X^{4\eta}$ and $X^{5\eta}$.
+There is at most one final incomplete block, possibly 1. A full block $v$
+has the internal restriction $v/P^-(v)<X^{4\eta}$, where $P^-$ denotes
+least prime factor. Consecutive blocks satisfy $P^-(v_i)>P^+(v_{i+1})$.
+These conditions give exactly the original factorization.
+
+The cross-block comparisons can be separated without shifting any free
+variable. On the cyclic group of integer labels of order
+$4\lceil X^\eta\rceil+4$, the indicator of a strictly positive difference
+in the possible range has a Fourier expansion with coefficient absolute
+sum $O(L)$ by the geometric progression formula. Only the two end primes
+of each block acquire phases of modulus 1. Dyadically subdividing the block
+lengths costs a further power of $L$. Every block coefficient has modulus
+at most 1 prior to normalization.
+
+For later use a full block saves an arbitrary power of $L$ pointwise at
+the heights of~\eqref{eq:1}, uniformly in those end phases. Its internal primes
+have product at least $X^{2\eta}$. If they are all at most
+$Z_*=\exp(L^{9/10})$, their reciprocal sum is
+$\ll L^C\exp(-2\eta L^{1/10})$ by Rankin's trick with exponent
+$1/\log Z_*$ and the Euler product. Summation over the two end primes costs at most
+$O(L^2)$. Otherwise fix the ends and all but the largest internal prime.
+The unfixed prime ranges over an interval, by ordering, dyadic size,
+and the first-crossing condition. Its sign in the M\"obius factor is constant
+and it carries no end phase. Estimate~\eqref{eq:1} applies after dyadic subdivision,
+and absolute reciprocal summation of the fixed variables costs only a
+power of $L$. This proves the claim. A solitary incomplete block of
+length $X^{a+o(1)}$, $a>0$, with no full block before it, has the same
+saving by the same proof using its largest prime, with no end phases.
+There is no assertion of pointwise cancellation for a bounded-length block.
+
+Smooth cutoffs involving products are separated by Fourier inversion in
+the logarithms. On each dyadic box one can first multiply by fixed smooth
+cutoffs in the individual log coordinates equal to 1 on the box.
+All derivatives of the resulting functions of these translated coordinates
+are bounded independently of $X$ at each fixed order. The transforms have
+bounded $L^1$ norm and tails $O_J(Y^{-J})$ beyond $Y$. Only boundedly
+many variables and $L^{O_\eta(1)}$ total losses are involved.
+In a dyadic time range $|t|\asymp T_0$ the twists can be
+truncated at $T_0^{1/2}$ in each coordinate. For the discarded twists
+the trivial product bound is $L^{O_\eta(1)}$ and the time length is
+$O(T_0)$, so choosing $J$ large gives any required log saving for
+$T_0\ge L^E$. Retained twists keep each time comparable to $T_0$.
+In direct additive estimates the full integral can be used when the
+bound is independent of the twists.
+
+Each dyadic box that meets the original supports has product of lengths
+$X^{1+o(1)}$. We retain only such boxes. The factors after separation are
+called atoms below. The free atoms have smooth weights, and every other
+atom has length at most $X^{5\eta+o(1)}$.
+
+\section{Simultaneous large values}\label{sec:5}
+
+Consider a product of the separated atoms, denoted by $F_i(1+it)$,
+on an interval of length at most $X^\tau$ within $L^E\le |t|\le X^2$.
+Dyadic subdivision in $|t|$ is understood. To prove any prescribed saving
+$L^{-A}$ for the integral of the absolute product we may argue along a
+hypothetical sequence of failures, allowing for all preceding log losses.
+There are only boundedly many atoms. In each unit interval choose a point
+maximizing the product, and split alternate intervals to have 1-spacing.
+Individual values below $X^{-3}$ contribute negligibly. Dyadic subdivision
+of the remaining values costs a power of $L$. Along a subsequence we may
+write the lengths and values on one class, and its cardinality, as
+\[
+ M_i=X^{a_i+o(1)},\qquad |F_i|=X^{-\beta_i+o(1)},\qquad
+ R_*=X^{\lambda+o(1)},\quad B=\sum_i\beta_i .
+\]
+Here $\sum a_i=1$, $\beta_i\ge0$, and $B\le\lambda\le\tau$.
+All arguments are uniform in the retained twists. At a failure with
+$B>0$ the dyadic height must be at least $X^{B-o(1)}$ by spacing.
+
+\subsection{The constraints}\label{sec:5.1}
+
+For any fixed nonnegative integral multiplicities of the atoms let
+$a,\beta$ denote the sums with those multiplicities. We write $u_+=\max(u,0)$. Ordinary mean square
+gives
+\begin{equation}\label{eq:5}
+ B\le 2\beta+(\tau-a)_+ .
+\end{equation}
+If $\beta<B/2$, \eqref{eq:LV} also gives
+\begin{equation}\label{eq:6}
+ a\le\min\left(\tau-B+2\beta,\ \max\left(10\beta-\tfrac52 B,\ \tfrac58(\tau-B+4\beta)\right)\right).
+\end{equation}
+Indeed the three exponents on the right of~\eqref{eq:LV} are $2\beta$,
+$4\beta-2a/5$ and $\tau+4\beta-8a/5$. For $a=0$, \eqref{eq:6} is automatic.
+For $a>0$ the product has coefficients bounded after normalization by a
+fixed divisor function, and is split into boundedly many dyadic intervals.
+One interval supplies a constant fraction of the value on a constant
+fraction of the points. This also proves~\eqref{eq:5} for repeated atoms.
+
+A useful consequence is that, if $B>0$, then \emph{every} positive
+length exponent has $\beta_i>0$. Otherwise fix an integer $j$ with
+$ja_i>\tau$ and apply~\eqref{eq:5} to the $j$-th power of this one atom.
+It would give $B\le 2j\beta_i=0$. The integer $j$ is chosen after
+taking the limiting length, so all divisor bounds still have fixed order.
+
+For $B>0$ put $w=\beta/B$. Maximizing the right-hand side of~\eqref{eq:6} over $0\le B\le\tau$
+gives an upper envelope $F(w)$. For $2/5\le w<1/2$,
+\begin{equation}\label{eq:7}
+ F(w)\le\max\left(\frac{10w\tau}{3+4w},
+                 \frac{(10w-5/2)\tau}{8w-3/2}\right)<w.
+\end{equation}
+These fractions come from intersecting the decreasing first bound with
+each increasing line in the second bound. For the strict inequality
+$10\tau<3+4w$ and $w(8w-3/2)-\tau(10w-5/2)>0$ suffice. The latter
+quadratic is increasing from $2/5$ and is positive there exactly when
+$\tau<34/75$. This is where the strict upper bound on $\tau$ enters. By monotonicity of~\eqref{eq:6}
+in $w$, the bound for $0\le w\le2/5$ is at most $F(2/5)<2/5$.
+In particular, when $0<w<1/10$, the power $j=\lceil1/(2w)\rceil-1$
+gives $2/5<jw<1/2$, so $a<w$ by~\eqref{eq:7} applied to that power.
+
+\subsection{Where 11/20 enters this calculation}\label{sec:5.2}
+
+The role of $11/20$ can be seen directly in our polynomial estimates,
+without assuming that the same polynomials occur in \cite{MMS}. Replacing~\eqref{eq:LV} by the classical Huxley estimate changes
+the bound for $w<1/2$ to
+\[
+ a\le\min\left(\tau-(1-2w)B,\ \frac{\tau+(6w-1)B}{2}\right).
+\]
+At $w=2/5$ the maximum over $B$ is $8\tau/9$. This is strictly below
+$2/5$ precisely for $\tau<9/20$, which needs $\theta>11/20$.
+The two intersections in~\eqref{eq:7} move the corresponding strict test to
+$\tau<34/75$. The ordinary additive bilinear inequalities~\eqref{eq:12}--\eqref{eq:13}
+have no direct dependence on the coefficient $30/13$.
+
+A finite test explains why strictness matters. Consider five equal free
+factors with $a_i=1/5$, $\beta_i=B/5$. The table gives the exponents on
+the right of the three cardinality bounds for any product of two
+factors, including a square.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\tau$ & Required $B$ & Mean square & Huxley & \eqref{eq:LV} \\
+\midrule
+$9/20$ & $1/4$ & $1/4$ & $1/4$ & $6/25$ \\
+$34/75$ & $4/15$ & $4/15$ & $22/75$ & $4/15$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In both rows the single free-factor fourth moment is at equality.
+The single-factor mean square and Huxley tests also allow both rows.
+Products of at least three factors have $2\beta>B$.
+The second row is therefore an obstruction to obtaining a strict
+saving at the endpoint by these inequalities alone. Under the change
+of variables $N_0=X^{1/5}$, $\tau_0=5\tau$, and $\sigma=1-B$, the two
+rows correspond exactly to the crossings $(\tau_0,\sigma)=(9/4,3/4)$
+and $(34/15,11/15)$ recorded for five equal factors in
+\cite[\S2.1]{MT23} and \cite[\S1.4]{Fabbian}. Feasibility of the
+exponent assignment alone does not imply that Dirichlet polynomials
+attain these values simultaneously. The script checks all of these comparisons.
+
+\subsection{The logarithmic case}\label{sec:5.3}
+
+If $B=0$, a slightly more precise argument replaces the $X^{o(1)}$
+losses. For one atom with $a_i>0$ and dyadic value $V_i=X^{-o(1)}$,
+\begin{equation}\label{eq:8}
+ R_* V_i^2\ll L^{O(1)}.
+\end{equation}
+We use the dual Hilbert space inequality as in the classical
+large-values method \cite{HB79,Mont}, applied to the vectors
+$(n^{-it})_{n\asymp M_i}$ at the chosen times. The row sum of absolute
+inner products is $O(M_i\log X+R_* M_i X^{-d_i})$ for some $d_i>0$.
+For differences up to a sufficiently small multiple of $M_i$ this
+follows from the first derivative test and spacing, including the diagonal
+separately. For larger differences it follows from the derivative estimate
+in Section~\ref{sec:2} for the unweighted sum. The norm squared of the coefficient
+vector is $\ll L^{O(1)}/M_i$. The second term can be absorbed since
+$V_i=X^{-o(1)}$.
+
+If three positive-length atoms have pointwise saving $L^{-F}$, \eqref{eq:8} for
+two gives $R_*V_iV_j\ll L^{O(1)}$, and the third gives the desired saving.
+The other atoms cost at most powers of $L$. Whenever all free atoms
+have exponents at most $b_0$, there are at least three log-saving atoms
+of positive length. Count every positive-length free atom, every full
+block and every positive-length solitary incomplete block. The only
+positive-length atoms not counted are final incomplete blocks preceded
+by full ones, at most one per full block. With at most two counted
+atoms, total length exponent would be at most $2b_0+8\eta<1$, which
+is impossible.
+
+Pointwise log savings above can be taken with $F$ as large as required.
+The lower cutoff $L^E$ is chosen after the desired savings and the
+modulus bound. For a free atom of positive limiting length this follows
+from Poisson for $|t|\le M_i^{1/2}$ and the derivative test above that.
+For the other specified atoms it follows from~\eqref{eq:1} and Section~\ref{sec:4}.
+
+\section{The lower estimate and the exceptional logarithms}\label{sec:6}
+
+For this section the time is restricted to $|t|\le X^\tau$. A free
+atom with $a_i>\tau$ can be discarded with arbitrary power saving when
+$|t|$ is a positive power of $X$, by Poisson. At smaller times its
+arbitrarily rapid decay in $|t|$ suffices after integration. Thus we may
+suppose $a_i\le\tau$ for all atoms. The case $B=0$
+is excluded by Section~\ref{sec:5.3}.
+
+Suppose $B>0$ and define
+\[
+ t_* = \tau-B,\qquad d_i=a_i-2\beta_i,\qquad c=1-2\tau .
+\]
+For a free atom the fourth moment gives
+\begin{equation}\label{eq:9}
+ d_i\le t_*/2 .
+\end{equation}
+Indeed its smooth Mellin integral can be moved from real part 1 to
+$1/2$ in the $L$-function, leaving an $M_i^{-1/2}$ factor. By the
+dyadic shift truncation in Section~\ref{sec:4}, the retained shifts on
+the dyadic height interval of scale $T_0\ge X^{B-o(1)}$ satisfy
+$|\xi_i|\le T_0^{1/2}$, so the shifted ordinate obeys
+$|t+\xi_i|\asymp T_0\ge X^{B-o(1)}$ and the principal pole when
+present is negligible for every fixed $J$. Rapid decay of the smooth
+transform, the fourth moment in Section~\ref{sec:2}, and the same
+bounds with a derivative in $t$ give the localized discrete fourth
+moment
+\[
+ \sum_{t\in\mathcal T}\big|F_i(1+it)\big|^4
+ \ll \int_{\text{selected unit neighborhoods}}
+     \Big(\big|F_i(1+it)\big|^4+\big|F_i'(1+it)\big|^4\Big)\,dt
+ \ll X^{\tau-2a_i+o(1)}
+\]
+by the unit-interval Sobolev inequality, since differentiation inserts
+at most a factor of $\log n$ in the smooth weight. This proves~\eqref{eq:9}, including for $a_i=0$ by the trivial inequality. For nonfree atoms
+we only use $d_i\le5\eta<c$.
+
+\subsection{No strict crossing}\label{sec:6.1}
+
+Consider any ordering of the positive shares $w_i=\beta_i/B$, which
+sum to 1. If it jumps strictly across $1/2$ at $i$, the two sides
+$S,T$ excluding $i$ have weights strictly below $1/2$. Zero shares
+can be put on either side. By~\eqref{eq:5}, $d_S,d_T\le t_*$, with additive
+notation for $d$. Consequently
+\[
+ d_i\ge1-2B-2t_*=c .
+\]
+This forces a free atom and hence $B\le5\tau-2$ by~\eqref{eq:9}. From~\eqref{eq:6}
+each of $S,T$ satisfies
+\[
+ d\le\max\left(\tfrac58t_*+\tfrac12\beta,\ 8\beta-\tfrac52B\right).
+\]
+If the first alternative holds on either side then
+$1-2B\le t_*/2+t_*+5t_*/8+B/4$, giving $8\le17\tau+B$, impossible.
+Otherwise adding the two second alternatives gives
+\[
+ 8\beta_i\le\tfrac92 B+\tfrac12\tau-1 .
+\]
+In particular $2\beta_i<B/2$, since $5B+\tau<2$.
+Applying~\eqref{eq:6} to the square of this atom gives
+\[
+ 2c\le2d_i\le
+ \max\left(\frac{11\tau-2-B}{16},\ \tfrac{13}{2}B+\tau-2\right)<2c,
+\]
+a contradiction. For the first term drop $-B$ and for the second
+use $B\le5\tau-2$. Both resulting upper bounds equal $2c$ at
+$\tau=34/75$ and are strictly below it for smaller $\tau$.
+The script checks these affine endpoint and slope calculations.
+
+Every ordering must therefore attain exactly $1/2$. All positive
+shares are equal. Indeed in an exact half partition, any two shares
+on opposite sides must be equal, since otherwise replacing the smaller
+one by the larger one at the crossing would give a strict jump.
+Write $k$ for their number, necessarily even. The zero shares have
+zero total length by the power observation following~\eqref{eq:6}.
+
+\subsection{The number of active factors}\label{sec:6.2}
+
+For $k\le4$ the active atoms have total $d$ at most
+$2\max(t_*,10\eta)$ by~\eqref{eq:9} and the nonfree bound.
+This is impossible since their total is $1-2B=2t_*+c$ and $c>20\eta$.
+
+For $k\ge6$ put $r=k/2-1$. Applying~\eqref{eq:6} to the $r$-th power of an
+active atom gives
+\[
+ r a_i\le F(r/k).
+\]
+For $k\ge10$ this is strictly less than $r/k$ by~\eqref{eq:7}, contradicting
+summation over the active atoms. For $k=6,8$ the same intersections
+as in~\eqref{eq:7}, now at $1/3,3/8$, respectively, give
+\[
+ a_i\le m_k,\qquad m_6=5\tau/13,\quad m_8=5\tau/18.
+\]
+In particular $a_i\ge1-(k-1)m_k>5\eta$.
+Each active atom must therefore be free.
+Any extra rough variable would have length at least $X^\eta$ and could not be made of zero shares alone. Since each rough
+variable has just one free atom, the number of rough variables is exactly
+$k$, with length exponents in
+\[
+ [1-5m_6,m_6]\subset(.12820,.17436),\qquad
+ [1-7m_8,m_8]\subset(.11851,.12593).
+\]
+
+\subsection{Exact coefficient cancellation}\label{sec:6.3}
+
+In~\eqref{eq:2} expand every $P$ into the formal logarithm \emph{before} separating
+or estimating the variables. Group terms at each ordered tuple of
+rough variables by concatenating the slots of the convolutions in their
+displayed order. The coefficient of the tuple in $P$ is $-1/k$ for
+the two remaining even $k$. Each of the $k-2$ marked slots of the
+correction with the same $k$ must be a singleton. Its cutoff equals 1
+throughout every sufficiently large such dyadic box, and any two factors
+already exceed either upper cutoff in exponent. The unmarked slot is
+a pair, with coefficient $-1/2$. The correction therefore contributes
+$+1/k$. The correction with the other index vanishes by the separated
+bands or by its number of slots. No permutation factor is missing,
+because the tuples in each convolution are ordered. This cancellation
+takes place on a neighbourhood of the limiting box. It excludes the
+last possible sequence of failures.
+
+In particular for $D^-_\chi(t)=\sum A^-(n)b(n/X)\chi(n)n^{-1-it}$
+we have proved, with~\eqref{eq:LV} as input, for every $A,D$ and sufficiently
+large $E=E(A,D)$,
+\begin{equation}\label{eq:10}
+ \int_{L^E\le |t|\le X^\tau}|D^-_\chi(t)|\,dt\ll L^{-A}
+ \qquad(q\le L^D).
+\end{equation}
+The use of limits here only extracts a subsequence from a purported
+failure of the log bound. Every exclusion gives either a strict
+exponent inequality, an exact cancellation on open bands, or a log
+estimate with arbitrary prescribed saving.
+
+\section{The upper estimate, including shifted intervals}\label{sec:7}
+
+In~\eqref{eq:3} the first $R$ has one free variable $m$, possibly 1. Expand every
+$P$ by the logarithm of Section~\ref{sec:3} and use the decomposition of Section~\ref{sec:4}.
+Classify a box as Type I if the dyadic scale of $m$ is at least $X^{b_0}$.
+The coefficient on the other variable then has length at most
+$O(X^{1-b_0})=O(X^{.54665})$. For the other boxes put all atoms belonging
+to the at most three $hP$ slots in one group. Their combined exponent
+is at most $\max(2y,s_1)=.453<b_0$, by the support of the triple cutoff.
+Keep $m$ aside. Every remaining atom has exponent
+at most $z+o(1)$, since it belongs to a $gP$ slot or to a small divisor
+of the first $R$. Adjoining these atoms to the first group until its
+exponent reaches $b_0$ gives the Type II split
+\begin{equation}\label{eq:11}
+ b_0\le a\le b_0+z+o(1)=.5466+o(1),\qquad
+ 1-a\ge .4534-o(1)>b_0.
+\end{equation}
+The other group contains $m$. Both groups contain at least one of the
+adjoined or remaining small atoms, with positive limiting exponent,
+because $\max(2y,s_1)<b_0$ and $1-b_0-z>b_0$. Here one can order the small atoms
+arbitrarily. Bounds on exponents always concern boxes meeting all supports.
+
+\subsection{Short time intervals at arbitrary height}\label{sec:7.1}
+
+For each Type II box the integral of the absolute product on any
+interval of length $\le X^\tau$ in $L^E\le|t|\le X^2$ is $O(L^{-A})$
+for arbitrary fixed $A$ and sufficiently large $E$. This uniformity in the height is needed for phases close to a rational. To prove it, suppose it
+fails and use Section~\ref{sec:5}. Every free atom has exponent at most $b_0$, including
+those inside the selected slots. Thus Section~\ref{sec:5.3} excludes $B=0$.
+
+When $B>0$ the two groups in~\eqref{eq:11} have exactly half the weight each
+by~\eqref{eq:5}, and each has a small atom $s$ with positive exponent by~\eqref{eq:11}.
+Its share $v=w_s$ is positive by the power observation after~\eqref{eq:6}. The exponent of \emph{each} group must be strictly
+below $1/2$. For $v\ge1/10$ the rest of that group has share at most
+$2/5$, hence exponent at most $F(2/5)<2/5$, and $a_s\le z<1/10$.
+For $0<v<1/10$ the rest has exponent strictly below $1/2-v$ by~\eqref{eq:7}
+and $a_s<v$ by the power argument after~\eqref{eq:7}. Adding the two strict
+bounds contradicts total exponent 1. This argument uses no fourth moment
+on a translated interval.
+
+For the Type I boxes the corresponding estimate at $L^E\le|t|\le
+X^\tau$ follows from Poisson on $m$ since $b_0>\tau$. Summing over
+all boxes therefore gives~\eqref{eq:10} also for $D^+_\chi$ defined using $A^+$.
+At heights above $X^\tau$ we use the translated estimate only for
+Type II. Type I there will be treated directly in the additive variable.
+
+\subsection{Additive bilinear estimates}\label{sec:7.2}
+
+Fix a smooth compactly supported function $\psi$ and put
+$\Psi(n)=\psi((n-X)/H)$. A Type I contribution to
+$\sum_n A^+(n)\Psi(n)e(\alpha n)$, with other variable of length $D_1$,
+is bounded, up to log losses, by
+\begin{equation}\label{eq:12}
+ \sum_{d\asymp D_1} d_j(d)
+          \min(H/D_1,1/\|d\alpha\|),
+\end{equation}
+where $j$ is fixed and $\|\cdot\|$ is distance to the nearest integer.
+Indeed for fixed other factors the weight on $m$ has bounded total
+variation, using the original smooth factors before Fourier separation.
+There is no ordering constraint on $m$.
+
+If $|\alpha-a/q|\le q^{-2}$, $(a,q)=1$, the unweighted sum in~\eqref{eq:12} is $\ll (H/q+D_1+q)\log(2qH)$, for $q\ge2$. For intervals
+of length $q/2$ the fractional parts are separated by $1/(2q)$.
+The initial positive integers up to $q/2$ have distance at least
+$1/(2q)$ from zero, so the possible individual cost $H/D_1$ is
+absorbed by $O(H/q)$ whenever it occurs. Cauchy--Schwarz, the divisor second
+moment and the trivial cap $H/D_1$ give the desired saving for~\eqref{eq:12}
+when $L^K\le q\le H/L^K$ with $K$ sufficiently large.
+
+For Type II write the two lengths as $M_1,M_2$ with product $\asymp X$.
+The smooth product cutoffs other than $\Psi$ have been separated as
+in Section~\ref{sec:4}. Coefficient moduli are bounded by fixed divisor functions,
+regardless of twists, and the outer smooth cutoff can be suppressed
+on the support of $\Psi$. Cauchy--Schwarz in the first variable, expansion of
+the square, and partial summation in that variable bound the square by
+\begin{equation}\label{eq:13}
+ \ll X L^{O(1)}
+ \left( H/M_2+
+ \sum_{1\le j\le C H/M_1}
+         \min(H/M_2,1/\|j\alpha\|)\right).
+\end{equation}
+In detail, simultaneous support forces the difference $j$ of the two
+second variables to be $O(H/M_1)$, and the intersection in the first
+variable has length $O(H/M_2)$. The sum of absolute coefficient products
+at a fixed difference is $\ll M_2 L^{O(1)}$ by Cauchy--Schwarz. The zero difference
+is the first term in the parentheses. Both $H/M_i$ exceed a fixed
+positive power of $X$ by~\eqref{eq:11}. The same spacing estimate as for~\eqref{eq:12}
+now gives arbitrary log saving over $H^2$ if
+\[
+ L^K\le q\le (H^2/X)/L^K.
+\]
+The log losses in these direct estimates depend on the decomposition
+and the test function, independently of the separation twists.
+
+Thus for any requested saving $H L^{-A}$ on the Type II sums, Dirichlet
+approximation leaves only
+\begin{equation}\label{eq:14}
+ \alpha=a/q+\beta,\qquad q\le L^K,\qquad
+ |\beta|\le 2L^K X/H^2.
+\end{equation}
+The Type I exceptional arcs can be taken to be $q\le L^K$,
+$|\beta|\le 2L^K/H$ by increasing the same $K$. They lie inside~\eqref{eq:14}.
+We next shrink~\eqref{eq:14} to a polylogarithmic multiple of $1/H$.
+
+\section{Mellin inversion and the main terms}\label{sec:8}
+
+There is a small issue concerning characters in~\eqref{eq:14}. Each original
+$D_0$ or $R$ variable is supported on integers coprime to $q$. Even
+after Type I and Type II boxes are separated, a box need not itself
+have that support. In the use of characters we therefore insert
+$1_{(n,q)=1}$ \emph{before} splitting into boxes. The direct Type I estimate
+on those arcs must also respect this insertion. In particular, none of the estimates
+on separated boxes assumes that a free variable is automatically a unit.
+
+For a smooth test $\Psi$ the Mellin kernel on the line used here is
+\[
+ K_\beta(t)=\int_0^\infty \Psi(u)e(\beta u)u^{it}\,du .
+\]
+After $u=X+Hv$, integration by parts shows that on~\eqref{eq:14} it is negligible
+in $L^1(dt)$ outside
+$|t+2\pi\beta X|\le X^\tau/4$, with error $O_A(H L^{-A})$ for every
+$A$. Indeed the linear phase coefficient in $v$ there has size
+$\gg (H/X)|t+2\pi\beta X|$, and the variation arising from
+$|\beta|H^2/X$ is at most a power of $L$. Equivalently one may change
+variable to $(X/H)\log(u/X)$ and integrate against a linear phase with
+a smooth amplitude having derivatives $O_j((1+|\beta|H^2/X)^j)$.
+The lower bound $X^\tau H/X=X^{\tau+\theta-1}$ absorbs these losses as well
+as the length factor in the tail integral. Always $|K_\beta|\ll H$.
+We may insert $b(n/X)$ since it is 1 on the support.
+
+On the reduced classes modulo $q$ expand $e(an/q)$ in characters,
+each coefficient of modulus at most 1 and principal coefficient
+$\mu(q)/\varphi(q)$. For $|\beta|\le L^J/H$ with any fixed $J$,
+the retained time interval lies in $|t|\le X^\tau$. Equation~\eqref{eq:10}
+and its upper analogue therefore handle $|t|>L^E$ with arbitrary log
+saving. For $L^J/H<|\beta|\le2L^K X/H^2$, take $J>K+2$ and large
+compared with $E$. The Type II terms on $|t|>L^E$ are covered by
+Section~\ref{sec:7.1}, including at the shifted height. On $|t|\le L^E$
+the kernel is $O_A(H L^{-A-E-K-2})$ by integration by parts in $v$,
+since the additive frequency $|\beta|H$ dominates. This justifies
+neglecting those low times even for the separated boxes.
+
+For Type I in this last range, the insertion $1_{(n,q)=1}$ on the free
+variable costs a sum over divisors $r\mid q$ by inclusion and exclusion.
+For each $r$ the phase on $m=r m'$ is $e(r d\alpha m')$ and the length
+is $O(H/(rD_1))$. Apply~\eqref{eq:12} to $r\alpha$, with denominator between
+$L^{K'}$ and $H/L^{K'}$, for $K'$ sufficiently large compared with
+$K,A$ and the fixed log losses. Such a Dirichlet approximant exists
+provided $J$ was chosen sufficiently large. Indeed any obstruction has
+denominator $q'\le L^{K'}$ and distance at most $2L^{K'}/H$ from
+$r\alpha$. This rational must equal $ra/q$ modulo 1, since distinct
+rationals are separated by $1/(qq')$ whereas
+$r|\beta|+2L^{K'}/H=o(1/(qq'))$. Equality contradicts
+$r|\beta|>L^J/H$. The condition on the other factors only decreases
+the absolute coefficient bound. In the small-$\beta$ range we use
+the unsplit character expansion on the original weight, so there is
+no such cost there.
+
+To specify the order of choices, we first fix $A$ in the desired Fourier
+error and $K$ in the direct estimates. In estimates involving characters
+allow a further $K+O(1)$ powers of $L$ for their number. The required
+$E$ in~\eqref{eq:10} and the Type II estimate can then be fixed. The direct
+Type I constant $K'$ and finally the inner arc width exponent $J$
+can be increased independently. The low-time comparison below works
+to every log power for any fixed $E$. This avoids a dependence of the
+required character modulus range on $J$.
+
+\subsection{Computing the low times}\label{sec:8.1}
+
+For $|t|\le L^E$, the polynomials $D^\pm_\chi(t)$ can be evaluated
+with error $O_C(L^{-C})$ for any fixed $C$. In~\eqref{eq:2} and~\eqref{eq:3} higher
+powers and repetitions of primes may be discarded in the full
+dyadic interval by reciprocal summation, at cost $O_\eta(X^{-\eta}L^{O(1)})$.
+One may expand $R$ as the exponential of $P$, a bounded expansion on
+this support. Siegel--Walfisz and partial summation in each prime give
+zero to this accuracy for a nonprincipal character, and the measure
+$du/\log u$ for each prime in the principal case. The derivatives
+in logarithmic coordinates cost only powers of $L$ and the remaining
+reciprocal sums do also. For a principal character the resulting
+polynomial is
+\begin{equation}\label{eq:15}
+ \int b(u/X) u^{-1-it} \mathcal A_X^\pm(\log u/L)\,\frac{du}{L}.
+\end{equation}
+Here one prime supplies $dv/v$ in the variable $v=\log p/L$, $v>\eta$,
+and convolution is now addition of $v$'s. For the upper weight the
+exponential series is the exponential of the measure
+$(1-g(X^v))1_{v>\eta}\,dv/v$, convolved with
+$\delta_0-\lambda_X+\tfrac12\lambda_X^{*2}
+ -\tfrac1{20}\ell\cdot\lambda_X^{*3}$ where $\lambda_X=h(X^v)dv/v$.
+The functions
+$\mathcal A_X^\pm$ are the resulting densities near 1. For~\eqref{eq:2} each
+marked prime has the additional factor $f_k(v)$.
+
+All these densities near 1 are bounded with each fixed number of
+derivatives in $v$ bounded by $O_j(L^j)$, since the upper cutoffs
+are smooth on fixed multiplicative scales and the exponential after
+combination is supported away from $\eta$ apart from its unit atom.
+For~\eqref{eq:2} the last, unmarked prime is always a fixed distance from the
+endpoint $\eta$ on the indicated support. Thus the tails of~\eqref{eq:15}
+beyond $L^E$ are arbitrarily small in $L^1(dt)$ by integration by parts
+in $\log u$. Inverting~\eqref{eq:15} against $K_\beta/(2\pi)$ gives the main
+term with density $\mathcal A_X^\pm(\log u/L)/L$. Throughout the short
+interval this may be replaced by $\alpha_X^\pm/L$, with
+$\alpha_X^\pm=\mathcal A_X^\pm(1)$, at a relative additive cost
+$O(H/X)$ in the density. We retain these $X$-dependent constants in
+all Fourier estimates to avoid magnifying an $o(1)$ error.
+
+Consequently for every fixed $D$ and $q\le L^D$, $(b',q)=1$, we have
+\begin{equation}\label{eq:16}
+ \sum_{n\equiv b'\ (q)} 1_{\mathbb P}(n)\Psi(n)
+ \ \ge\ \frac{\alpha_X^-}{\varphi(q)L}\int \Psi(u)\,du
+          + O_A(H L^{-A})
+\end{equation}
+for nonnegative $\psi$, by the signed inequality in Section~\ref{sec:3}.
+For the upper weight $U$, given $A$ there are fixed $K,J$ such that
+uniformly in $\alpha$,
+\begin{equation}\label{eq:17}
+ \sum_n U(n)\Psi(n)e(\alpha n)=
+ \frac{\mu(q)}{\varphi(q)}\frac{\alpha_X^+}{L}
+ \int \Psi(u)e(\beta u)\,du + O_A(H L^{-A})
+\end{equation}
+on $\alpha=a/q+\beta$, $(a,q)=1$, $q\le L^K$, $|\beta|\le L^J/H$,
+and the sum is $O_A(H L^{-A})$ elsewhere. These arcs are disjoint
+on the circle for large $X$. In~\eqref{eq:16} the $O$ term denotes a two-sided
+error on the lower bound. The arguments are uniform for fixed compact
+supports and bounded smooth seminorms of the tests.
+
+\section{Certified masses}\label{sec:9}
+
+Passing to the limit in~\eqref{eq:15} at exponent 1 gives constants
+$\alpha_X^\pm\to\alpha^\pm$. Indeed the transition regions in $v$ for
+$g,h$ have width $O(1/L)$, and all remaining convolutions are of bounded
+order and supported away from zero. The cutoff in a possible one-prime term is constant near $1$. The lower constant is
+\begin{equation}\label{eq:18}
+ \alpha^-=1-\sum_{k=6,8}\frac2k
+  \int\frac{\prod_{i=1}^{k-2} f_k(v_i)\,dv_i/v_i}{1-\sum_i v_i}.
+\end{equation}
+The unmarked exponent is greater than $\eta$ throughout each box.
+
+For the upper constant define $\omega(u)=0$ for $u<1$,
+$u\omega(u)=1$ for $1\le u\le2$ and
+$u\omega(u)=1+\int_1^{u-1}\omega(s)\,ds$ above 2.
+The positive part off the origin of the convolution exponential of
+$1_{v>z}dv/v$ has density $\omega(v/z)/z$. Indeed multiplication by
+$v$ in each convolution power marks one of its summands, cancelling
+the corresponding factorial. The resulting recursion for the density
+$G$ is $vG(v)=1+\int_z^{v-z}G(s)ds$ for $v>z$, with an empty integral
+interpreted as zero. Thus
+\begin{equation}\label{eq:19}
+ \alpha^+=\frac{1}{z}\sum_{j=0}^3 c_j
+  \int_{[z,y]^j}\ell_j\left(\sum_i v_i\right)
+          \omega\left(\frac{1-\sum_i v_i}{z}\right)
+          \prod_i\frac{dv_i}{v_i},
+\end{equation}
+where $(c_0,c_1,c_2,c_3)=(1,-1,1/2,-1/20)$, $\ell_3=\ell$, and
+$\ell_0=\ell_1=\ell_2=1$. There is no missing contribution of an
+atom at the origin, since $\max(2y,s_1)<1$.
+
+The finite certificate in \texttt{verify.py} uses exact rational
+arithmetic. In addition to the algebraic identities and the five-factor
+comparison in Section~\ref{sec:5.2}, it checks the ordered coefficients at equal
+shares and small instances of the congruences and truncated sum
+inequality in Section~\ref{sec:10}. The general arguments for those statements
+and all asymptotic estimates are given in the text. We describe the
+directed enclosures of the multidimensional integrals~\eqref{eq:18} and~\eqref{eq:19}.
+The log enclosures use the first $36$ terms of
+\[
+  \log r=2\sum_{j\ge0}\frac{x^{2j+1}}{2j+1},\qquad x=\frac{r-1}{r+1}.
+\]
+For $1<r<3$ the omitted positive tail is at most $2x^{73}/(73(1-x^2))$.
+For~\eqref{eq:18} the cutoffs are bounded from below on the inner box and above
+on the outer box. On $[a,b]^j$ the integrand apart from the product log
+measure is $1/(1-V)$, $V=\sum v_i$. The certificate integrates its
+geometric series through degree 112, bounding the omitted part by
+$(jb)^{113}/(1-jb)$ times the log volume. Each coordinate has moments
+$\log(b/a)$ at zero and $(b^r-a^r)/r$ for $r>0$. Directed rounding
+at scale $10^{70}$ and repeated binomial convolution of the moments
+give enclosures for the sum. All the moment coefficients are positive.
+A separate check compares these results with the extrema over each box.
+
+For~\eqref{eq:19} the entire range of $\omega$ on each contributing box is
+enclosed. In the triple term the log volume is bounded by imposing
+$\sum v_i\le s_0$ below and $\sum v_i\le s_1$ above. At most one
+coordinate can exceed $y$, since $2y+z>s_1$. The volume for each
+cut $s$ is therefore the unrestricted simplex volume with lower
+bounds $(z,z,z)$ minus three volumes with lower bounds $(y,z,z)$.
+For lower bounds $a_i$ write $S=s-\sum a_i$ and $v_i=a_i+Sx_i$.
+On $x_i\ge0,\sum x_i\le1$, the transformed log density in coordinate
+$i$ is the geometric series
+\[
+ \frac{S}{a_i+Sx_i}
+   =\sum_{r\ge0}\lambda_i^{r+1}(1-x_i)^r,
+ \qquad \lambda_i=S/(a_i+S).
+\]
+Truncation through 70 retains a fraction between
+$\prod_i(1-\lambda_i^{71})$ and 1 of the product integrand.
+The polynomial is integrated exactly using
+$\int x_1^{r_1}x_2^{r_2}x_3^{r_3}dx=\prod r_i!/(3+\sum r_i)!$.
+All signed polynomial operations here use integers or exact rationals.
+
+For the one-dimensional delay equation, $0\le\omega\le1$ by induction.
+On each open unit interval $|\omega'|\le1$ and $|\omega''|\le2$,
+by differentiating the recursion (below 2 use $1/u$). The trapezoid
+error over length $d$ with mesh $1/n$ is at most $d/(6n^2)$ and
+the linear interpolation error is at most $1/(4n^2)$. Knots at integers
+are mesh points. The certificate takes $n=16384$ and rounds endpoint values outwards at
+scale $10^{18}$, with the accumulated trapezoid sums kept as integers.
+It gives the following enclosures, rounded further outwards.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Lower & Upper \\
+\midrule
+Upper term with no selected prime & $6.02101320$ & $6.02101325$ \\
+Signed one-prime term & $-5.33010765$ & $-5.33010760$ \\
+Two-prime term & $2.35924130$ & $2.35924268$ \\
+Signed three-prime term & $-0.11091962$ & $-0.11091953$ \\
+Loss from $k=6$ & $0.00772463$ & $0.00772466$ \\
+Loss from $k=8$ & $0.00000007$ & $0.00000008$ \\
+\midrule
+$\alpha^+$ & $2.93922725$ & $2.93922878$ \\
+$\alpha^-$ & $0.99227527$ & $0.99227529$ \\
+$3\alpha^- - \alpha^+$ & $0.03759704$ & $0.03759861$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular $\alpha^->.99$, $\alpha^+<2.94$ and
+$3\alpha^- - \alpha^+>0.03759$, whence
+$\alpha^-/\alpha^+>.33759>1/3$. The lower weight is signed and the
+ratio is below $5/8$. The local argument in the next section uses the strict margin above $1/3$.
+
+\section{From local densities to every target}\label{sec:10}
+
+\subsection{The classes and the Fourier bound}\label{sec:10.1}
+
+Take $X=N/3$, and let $W$ be the product of primes through
+$w=\lfloor\log\log\log X\rfloor$. In particular $W=L^{o(1)}$ and
+$w\to\infty$. There are three units modulo $W$ whose sum is $N$.
+Modulo 2 this is the oddness assumption. At each odd prime we take
+$1,b,N-1-b$ with $b$ avoiding 0 and $N-1$, then apply the Chinese remainder theorem.
+Represent the first two by integers $c_1,c_2$ within $W$ of $X$, and
+put $c_3=N-c_1-c_2$. All three have distance at most $2W$ from $X$.
+
+Let $M$ be a multiple of $w!$ with $WM/H\to4$, for instance the
+largest such multiple below $4H/W$. It is divisible by each fixed
+integer eventually. In $G_M=\mathbb Z/M\mathbb Z$ take centred
+representatives $m$. Write $I=[-1/8,1/8]$ in the circle, and let
+$\psi_0$ be smooth, nonnegative, equal to 1 on $I$ and supported in
+$(-1/6,1/6)$. Define
+\[
+ C_X=\frac{\varphi(W)L}{W\alpha_X^+},\quad
+ f_i(m)=C_X1_I(m/M)1_{\mathbb P}(c_i+Wm),\qquad
+ \nu_i(m)=C_X\psi_0(m/M)U(c_i+Wm).
+\]
+Then $0\le f_i\le\nu_i$. Use probability normalization in the physical
+group and counting measure on its dual, so
+$\widehat f(k)=M^{-1}\sum_m f(m)e(-km/M)$.
+
+For any $A$ there is a fixed $D$ such that, up to $O(L^{-A})$,
+$\widehat\nu_i(k)$ vanishes unless $k/M$ is within $L^D/M$ of
+a reduced $a/q$, $q\le L^D$. On such an arc, writing
+$u=k-Ma/q$ with circular representatives, the main term is
+\begin{equation}\label{eq:20}
+ \gamma_i(a,q)\widehat{\psi_0}(u),\qquad
+ \widehat{\psi_0}(u)=\int_{\mathbb R}\psi_0(v)e(-uv)dv,\qquad
+ |\gamma_i(a,q)|\le 1/\varphi(q).
+\end{equation}
+It is zero if $(q,W)>1$, and $\gamma_i(0,1)=1$.
+Indeed filter $n\equiv c_i\pmod W$ using $r=0,\ldots,W-1$.
+The frequencies in~\eqref{eq:17} are $(r-k/M)/W$. A contributing rational
+implies a rational approximation of $k/M$ in the asserted range.
+Conversely for a given $a/q$ all these rational centres have
+denominator at most $Wq$. One can use~\eqref{eq:17} on this enlarged
+polylogarithmic range by the low-centre argument of Section~\ref{sec:8} with
+a larger fixed modulus exponent. The main coefficient is the normalized residue average
+\[
+ \gamma_i(a,q)
+ =\frac{\varphi(W)}{W}\sum_{r\bmod W}
+  e\!\left(-\frac{(rq-a)c_i}{Wq}\right)\frac{\mu(d_r)}{\varphi(d_r)}
+ =\frac{\varphi(W)}{\varphi(Wq)}
+  \sum_{\substack{m\bmod q\\(c_i+Wm,q)=1}}e(-am/q),
+\]
+where $d_r=Wq/\gcd(rq-a,Wq)$. To see the second equality directly,
+replace $\mu(d_r)/\varphi(d_r)$ at each reduced frequency of denominator
+$d_r\mid Wq$ by its average over units modulo $Wq$. The sum over $r$
+enforces the prescribed class modulo $W$, cancelling the constant phase
+from $c_i$, and the factor $\varphi(W)/W$ together with the count
+$\varphi(Wq)/\varphi(W)$ of unit lifts yields the displayed factor
+$\varphi(W)/\varphi(Wq)$. For $(W,q)=1$ this is a translated
+Ramanujan average of modulus $|\mu(q)|/\varphi(q)$. If a prime
+$p$ divides both $W$ and $q$, translating $m\mapsto m+q/p$ preserves
+$(c_i+Wm,q)=1$ while multiplying the summand by $e(-a/p)\ne1$, so the
+sum vanishes. The errors remain arbitrarily small log powers after
+normalization. This proves~\eqref{eq:20}.
+
+In particular $\widehat\nu_i(k)=\widehat{\psi_0}(k)+o(1)$ uniformly
+in centred $k$, since the smallest possible prime factor of a
+nontrivial surviving denominator tends to infinity. In addition, \eqref{eq:16}
+and smooth approximation from inside give for every fixed interval
+$J\subset I$, fixed $d$ and residue $s\bmod d$,
+\begin{equation}\label{eq:21}
+ \liminf_{X\to\infty}\frac1M
+   \sum_{\substack{m/M\in J\\m\equiv s\ (d)}} f_i(m)
+       \ \ge\ \delta\,|J|/d,\qquad \delta=\alpha^-/\alpha^+.
+\end{equation}
+Here $\varphi(Wd)=d\varphi(W)$ eventually and $c_i+Ws$ is a unit
+modulo $Wd$. Smooth tests of $m/M$ are allowed in~\eqref{eq:16} and~\eqref{eq:17}
+because $WM/H\to4$ and $c_i-X=O(W)$.
+
+\subsection{Restriction with constants independent of \texorpdfstring{$W$}{W}}\label{sec:10.2}
+
+We prove $\sum_k |\widehat f_i(k)|^p\ll_p1$ for every fixed $p>2$.
+Write $f=f_i,\nu=\nu_i$. Since $\|f\|_\infty\ll L$ and
+$\mathbb E f\ll1$, Parseval controls the contribution from
+$|\widehat f|\le L^{-B_0}$ if $B_0(p-2)>1$.
+For $L^{-B_0}\le\lambda\le1$ let $S=\{k:|\widehat f(k)|\ge\lambda\}$,
+$R_0=|S|$. Choosing phases to align the coefficients, then applying
+Cauchy--Schwarz with weight $f\le\nu$, gives
+\[
+ \lambda^2 R_0^2\ll \sum_{k,l\in S}|\widehat\nu(k-l)|.
+\]
+Choose the error exponent in~\eqref{eq:20} larger than $2B_0+10$.
+Terms with $q>Q=C\lambda^{-6}$ can be absorbed on the left,
+by $1/\varphi(q)\ll q^{-1/2}$ and disjointness, for large fixed $C$.
+The kernel for the rest is bounded for any $\epsilon>0$ by a constant
+times
+\[
+ Q^\epsilon\sum_{q\le Q}\frac1q\sum_{\substack{a\bmod q\\(a,q)=1}}
+ \sum_{j\in\mathbb Z}(1+|M((k-l)/M-a/q-j)|^2)^{-1}.
+\]
+Poisson summation of the last factor gives coefficients
+$\pi M^{-1}\exp(-2\pi|n|/M)$. The absolute Ramanujan sum is at most
+$\sum_{d\mid(n,q)}d$, giving
+\[
+ \lambda^2 R_0^2\ll_\epsilon
+ Q^{2\epsilon}\frac1M\sum_{n\in\mathbb Z}e^{-2\pi|n|/M}
+  \left|\sum_{k\in S} e(kn/M)\right|^2 D_Q(n),\qquad
+ D_Q(n)=\sum_{d\le Q,d\mid n}1 .
+\]
+For any fixed positive integer $j$ the $j$th moment of $D_Q$ in this
+weighted measure is $\ll_j(1+\log Q)^{O_j(1)}+O_j(Q^j/M)$.
+Expanding it gives a sum of reciprocal least common multiples, bounded
+by the product over primes $p'\le Q$ of
+$1+\sum_{a\ge1}((a+1)^j-a^j)/(p')^a=1+O_j(1/p')$ locally.
+The $O(Q^j/M)$ includes the index zero.
+The Fourier sum has weighted mean square $O(R_0)$ by periodicity and
+supremum at most $R_0$. H\"older now gives
+$\lambda^2 R_0^2\ll_{j,\epsilon} Q^{3\epsilon}R_0^{1+1/j}$.
+Here $Q$ is at most a fixed power of $L$. Choosing $j$ large and
+$\epsilon$ small gives $R_0\ll_{p'}\lambda^{-p'}$ for any prescribed
+$2<p'<p$. Summation of dyadic levels proves the assertion, since
+$\|\widehat f\|_\infty\le\mathbb E\nu<1$ eventually for a choice
+$0\le\psi_0\le1$. In particular a common $2<p<3$ is available.
+
+\subsection{Triple sums in connected groups}\label{sec:10.3}
+
+\begin{lemma}
+For three measurable subsets of a compact connected metrizable abelian
+group, each of Haar measure strictly above $1/3$, the integral of their
+three indicators at a prescribed sum is positive. In fact there is a
+positive bound depending only on a common margin above $1/3$.
+\end{lemma}
+
+This lemma also follows directly from the stronger continuous
+truncated-convolution inequality of Tao \cite[Theorem~1.1]{Tao18} on
+compact connected abelian groups; for completeness we include a short
+self-contained proof via Pollard's finite inequality.
+
+\begin{proof}
+We begin with Pollard's inequality \cite{Pollard}, whose case $t=1$
+is the Cauchy--Davenport theorem \cite{Dav}. On the cyclic group of
+prime order $P_0$ the representation
+counts $r_{A+B}$ satisfy, for $1\le t\le\min(|A|,|B|)$,
+\[
+ \sum_x\min(t,r_{A+B}(x))\ge
+       t\min(P_0,|A|+|B|-t).
+\]
+For completeness assume $|A|\ge|B|$ and induct on $|B|$.
+The singleton and full cases are direct. Otherwise translate $B$ so
+$0<q=|A\cap B|<|B|$ is possible. If every nonempty intersection
+contained the whole translate, $A$ would be invariant under a nonzero
+difference of $B$, impossible in prime order. For $C=A\cup B,D=A\cap B$
+and $E=A\setminus B,F=B\setminus A$ one has
+$r_{A+B}=r_{C+D}+r_{E+F}$. If $q\ge t$ apply induction to $C,D$.
+Otherwise the first count is at most $q$, so the truncated sum is at
+least $|C|q$ plus the truncated sum for $E,F$ at $t-q$. Induction
+gives the claim since $|A|+|B|-q\le P_0$.
+Restricting the truncated sum to the reflection of the third set loses
+at most $t$ per omitted element. Taking $t$ a small fixed fraction of
+$P_0$ compared with the density margin gives $\gg P_0^2$ triples.
+
+For a finite-dimensional torus, there are homomorphisms from cyclic
+groups of growing prime order whose uniform measures converge to Haar.
+For each finite list of nonzero integer frequencies choose the image
+of a generator outside the corresponding hyperplanes modulo a sufficiently
+large prime, and exhaust the frequencies. For sets with Haar-null boundary
+the preceding triple estimate passes to the limit by weak convergence
+of the product measures, since the third set is pulled back under
+addition. Translation accommodates an arbitrary target. For a general
+compact connected metrizable abelian group, approximate the indicators
+in $L^1$ by sets pulled back from projections onto finitely many characters,
+with null boundary in the image. Such approximations follow from density
+of trigonometric polynomials and a choice of level with null level set.
+The joint image is a connected closed subgroup of a finite torus, hence
+a torus, possibly trivial. The triple integral changes by at most the
+sum of the three $L^1$ errors, which proves the stated uniform claim.
+\end{proof}
+
+\subsection{The limit and the exact integer sum}\label{sec:10.4}
+
+Suppose an unbounded sequence of odd $N$ has no desired representation.
+For each $i$ list the frequencies in decreasing order of
+$|\widehat f_i|$. Include all fixed integers and all sequences $aM/q$
+with fixed rational $a/q$ (defined eventually). Pass to a diagonal
+subsequence on which each relation between finitely many listed
+frequencies either holds eventually or fails eventually, and all Fourier
+coefficients of the three functions at every integral combination
+converge. This is possible by countability and boundedness. Let
+$\Gamma$ be the countable group of these sequences modulo eventual
+equality, and $G=\widehat\Gamma$ its compact dual.
+
+For any trigonometric polynomial on $G$, evaluate its frequencies
+on the physical cyclic groups. The uniform averages tend to Haar averages
+by orthogonality. The averages weighted by $f_i$ converge to measures
+with densities $F_i$ on $G$ satisfying
+\[
+ 0\le F_i\le\psi_0(x),\qquad F_i=0\text{ off }x\in I,
+\]
+where $x$ is the circle coordinate corresponding to frequency 1.
+Indeed the limits are positive on squares of trigonometric polynomials
+and dominated there by the limits for $\nu_i$. For every fixed reduced
+rational $a/q$ with $q\ge2$, once $w\ge q$ we have $\gcd(q,W)>1$
+and hence $\gamma_i(a,q)=0$ by~\eqref{eq:20}, so that
+$\widehat{\nu}_i(aM/q)\to0$. More generally, by the uniform estimate
+following~\eqref{eq:20}, the limiting averages for $\nu_i$ are integration
+against $\psi_0(x)$, since any frequency
+sequence other than a fixed integer escapes every bounded set of
+centred representatives. Cauchy--Schwarz and this domination give continuous
+extensions on $L^2(G)$. Positivity and domination then extend from
+squares to nonnegative continuous tests by uniformly approximating
+their square roots by trigonometric polynomials. This gives the
+asserted bounds almost everywhere. Support follows
+by testing continuous functions of $x$ supported off $I$.
+
+The subgroup $\Delta$ of fixed integers and rational multiples of $M$
+is $\mathbb Z\oplus\mathbb Q/\mathbb Z$. The quotient
+$\Gamma/\Delta$ has no torsion. Indeed if
+$d k=j+aM/q\pmod M$ eventually, divisibility of $M$ by $dq$ forces
+$d\mid j$. Subtracting $j/d+aM/(dq)$ from $k$ leaves one of the
+$d$ multiples of $M/d$, and the stabilized relations make the choice
+eventually constant. Consequently the projection
+\[
+ G\longrightarrow\widehat\Delta=\mathbb T\times\widehat{\mathbb Z}
+\]
+has connected kernel $K_0$. Here $\widehat{\mathbb Z}$ in the product
+denotes the profinite completion. Equivalently the kernel is the inverse
+limit of the tori dual to the finitely generated free subgroups of the
+torsion-free quotient. Haar measure disintegrates into translated Haar
+measures on these fibres.
+
+By~\eqref{eq:21} the average of each $F_i$ on almost every fibre over
+$I\times\widehat{\mathbb Z}$ is at least $\delta$. Indeed the tested
+sets are the products of intervals and residue cylinders, which
+generate the base measure, and their boundaries have measure zero.
+As $0\le F_i\le1$, the sets $\{F_i>\rho\}$ for sufficiently small fixed $\rho>0$ have conditional measure greater than $1/3$ by a fixed
+margin. Choose two base points with circle coordinates in
+$[-1/32,1/32]$. Their negative sum has coordinate in $I$.
+Almost every such pair has all three fibre bounds, by Fubini and
+translation invariance. Applying Section~\ref{sec:10.3} on those three cosets
+(after translating each to the kernel) gives
+\begin{equation}\label{eq:22}
+ \int_{G^2} F_1(u)F_2(v)F_3(-u-v)\,du\,dv>0 .
+\end{equation}
+
+This integral is the limit of the exact normalized cyclic triple counts.
+In Fourier variables the count is $\sum_k\prod_i\widehat f_i(k)$.
+Outside the union of the first $R$ frequencies in the three lists
+each coefficient is $O(R^{-1/p})$ by restriction, so the tail is
+$O(R^{-(3-p)/p})$ by H\"older. Finite sums stabilize and converge.
+The same bound holds for the limits by Fatou. Every nonzero limiting
+coefficient is on a list at bounded rank by the restriction bound,
+and by stabilization its frequency equals one of those finitely many
+list entries eventually. Fourier inversion for the convolution of
+the bounded densities identifies the sum with~\eqref{eq:22}. Thus the cyclic triple count is positive for all sufficiently large
+members of the sequence.
+
+Finally $|m_i|\le M/8$ forces a cyclic zero sum to be an integer zero
+sum. Then $p_i=c_i+Wm_i$ are primes summing exactly to $N$, and
+$|p_i-X|\le2W+WM/8=(1/2+o(1))X^\theta<N^\theta$.
+This contradiction proves Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{A necessary consequence and its scale}\label{sec:11}
+
+\begin{corollary}
+Suppose the representation in Theorem~\ref{thm:main} holds for a fixed
+positive exponent $\theta<\log 2/\log 3$. Then for every sufficiently
+large real $x$ there is a prime $p$ with $|p-x|<x^\theta$.
+\end{corollary}
+
+\begin{proof}
+For a large real $x$, choose the odd $N$
+nearest $3x$. The three signed deviations from $N/3$ sum to zero.
+If none vanishes, two have the same sign, so their absolute values
+sum to at most $N^\theta$. In either case some prime has distance
+from $x$ at most
+\[
+ 1/3+N^\theta/2=(3^\theta/2+o(1))x^\theta<x^\theta.
+\]
+This gives the centred-interval bound with constant $1$.
+\end{proof}
+
+Taking $x$ midway between successive squares explains the implication
+for Legendre's conjecture at any exponent below $1/2$. Indeed, the
+distance to either square is asymptotic to $\sqrt x$. The exponents
+in Theorem~\ref{thm:main} are all larger than $1/2$.
+
+\section*{Author Contributions and Use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Dav}
+H. Davenport, \emph{On the addition of residue classes},
+J. London Math. Soc. \textbf{10} (1935), no.~1, 30--32.
+\doi{10.1112/jlms/s1-10.37.30}.
+
+\bibitem{Davenport}
+H. Davenport, \emph{Multiplicative Number Theory}, third ed.,
+revised by H.~L. Montgomery, Graduate Texts in Mathematics, vol.~74,
+Springer, New York, 2000.
+
+\bibitem{Fabbian}
+G. Fabbian, \emph{The M\"obius and Liouville functions in short intervals},
+preprint (September 2026), \doi{10.5281/zenodo.23027282}.
+
+\bibitem{GK}
+S.~W. Graham and G. Kolesnik, \emph{Van der Corput's Method of
+Exponential Sums}, London Mathematical Society Lecture Note Series,
+vol.~126, Cambridge University Press, Cambridge, 1991.
+
+\bibitem{Green}
+B. Green, \emph{Roth's theorem in the primes},
+Ann. of Math. (2) \textbf{161} (2005), no.~3, 1609--1636.
+\doi{10.4007/annals.2005.161.1609}.
+
+\bibitem{GM}
+Larry Guth and James Maynard, \emph{New large value estimates for
+Dirichlet polynomials}, Annals of Mathematics \textbf{203} (2026),
+no.~2, 623--675. \doi{10.4007/annals.2026.203.2.6}
+(\arxiv{2405.20552}).
+
+\bibitem{Harman}
+G. Harman, \emph{Prime-Detecting Sieves}, London Mathematical Society
+Monographs Series, vol.~33, Princeton University Press, Princeton, NJ, 2007.
+
+\bibitem{HB79}
+D.~R. Heath-Brown, \emph{A large values estimate for Dirichlet polynomials},
+J. London Math. Soc. (2) \textbf{20} (1979), no.~1, 8--18.
+\doi{10.1112/jlms/s2-20.1.8}.
+
+\bibitem{HB82}
+D.~R. Heath-Brown, \emph{Prime numbers in short intervals and a
+generalized Vaughan identity}, Canad. J. Math. \textbf{34} (1982),
+no.~6, 1365--1377. \doi{10.4153/CJM-1982-095-9}.
+
+\bibitem{Hux}
+M.~N. Huxley, \emph{The Distribution of Prime Numbers: Large Sieves
+and Zero-Density Theorems}, Oxford Mathematical Monographs,
+Clarendon Press, Oxford, 1972.
+
+\bibitem{IK}
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+American Mathematical Society Colloquium Publications, vol.~53,
+American Mathematical Society, Providence, RI, 2004.
+
+\bibitem{Khale}
+T. Khale, \emph{An explicit Vinogradov--Korobov zero-free region for
+Dirichlet $L$-functions}, Quart. J. Math. \textbf{75} (2024), no.~1,
+299--332. \doi{10.1093/qmath/haae010}.
+
+\bibitem{MMS}
+Kaisa Matom\"aki, James Maynard and Xuancheng Shao,
+\emph{Vinogradov's theorem with almost equal summands},
+Proc. London Math. Soc. (3) \textbf{115} (2017), no.~2, 323--347.
+\doi{10.1112/plms.12040} (\arxiv{1610.02017}).
+
+\bibitem{MPPTW}
+K. Matom\"aki, M. Pandey, J. Pliego, J. Ter\"av\"ainen and Z. Wang,
+\emph{Higher uniformity of the M\"obius and von Mangoldt functions in short intervals},
+preprint (2026), \arxiv{2610.09567}.
+
+\bibitem{MT23}
+K. Matom\"aki and J. Ter\"av\"ainen,
+\emph{On the M\"obius function in all short intervals},
+J. Eur. Math. Soc. (JEMS) \textbf{25} (2023), no.~4, 1207--1225.
+\doi{10.4171/JEMS/1205} (\arxiv{1911.09076}).
+
+\bibitem{Mont}
+H.~L. Montgomery, \emph{Topics in Multiplicative Number Theory},
+Lecture Notes in Mathematics, vol.~227, Springer, Berlin, 1971.
+
+\bibitem{PW}
+J. Pliego and Z. Wang,
+\emph{Exponential sums of multiplicative functions in short intervals},
+preprint (2026), \arxiv{2610.11487}.
+
+\bibitem{Pollard}
+J.~M. Pollard, \emph{A generalisation of the theorem of Cauchy and
+Davenport}, J. London Math. Soc. (2) \textbf{8} (1974), no.~3, 460--462.
+\doi{10.1112/jlms/s2-8.3.460}.
+
+\bibitem{Shao}
+X. Shao, \emph{A density version of the Vinogradov three primes theorem},
+Duke Math. J. \textbf{163} (2014), no.~3, 489--512.
+\doi{10.1215/00127094-2410176}.
+
+\bibitem{Tao18}
+T. Tao, \emph{An inverse theorem for an inequality of Kneser},
+Proc. Steklov Inst. Math. \textbf{303} (2018), 193--219.
+\doi{10.1134/S0081543818080163} (\arxiv{1711.04337}).
+
+\end{thebibliography}
+\end{document}
