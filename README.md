@@ -1,43 +1,45 @@
-# Vinogradov's Three-Primes Theorem with Almost Equal Summands Above 41/75
+# Vinogradov's Three-Primes Theorem with Almost Equal Summands Above 22/41
 
-Peiwei Wu and Qian Peng  
-Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25848376)
+**Peiwei Wu and Qian Peng**  
+Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)  
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25848376)
 
-For every fixed $\theta > 41/75$, every sufficiently large odd integer $N$ is a sum of three primes satisfying
-
-$$
-N = p_1 + p_2 + p_3, \qquad |p_i-N/3| \le N^\theta \quad (1\le i\le 3).
-$$
-
-This improves the threshold $11/20$ of [Matomäki, Maynard and Shao](https://doi.org/10.1112/plms.12040). For example, $\theta=547/1000$ lies strictly between the two thresholds. The endpoint $41/75$ remains outside the theorem.
-
-The [paper](main.pdf) applies [Guth and Maynard’s large-values estimate](https://doi.org/10.4007/annals.2026.203.2.6) to two sieve weights. A signed lower weight cancels the six- and eight-factor products left by the mean-value bounds. A separate majorant controls Fourier coefficients on short intervals. Section 10 shows how a relative density above $1/3$ in each fixed subinterval and residue class yields an exact representation. The [LaTeX source](main.tex) includes the bibliography.
-
-## Reproducing the finite estimates
-
-Run the following command in the directory containing the paper. The script uses only the Python standard library.
-
-```sh
-python3 -I -B -W error verify.py
-```
-
-The script checks the algebraic inequalities, the five-factor comparison at both boundary exponents, and the ordered cancellation coefficients for six and eight equal shares. It also tests the congruences for primes through 13 and the truncated sum inequality for primes through 7.
-
-For the integrals in Section 9, integer and rational arithmetic give outward bounds on the moments, simplex volumes and Buchstab function. In particular, the script certifies
+For every fixed $\theta>22/41$, every sufficiently large odd integer $N$ admits a representation by primes
 
 $$
-3\alpha^- - \alpha^+ > 0.03759, \qquad
-\alpha^-/\alpha^+ > 0.33759 > 1/3.
+N=p_1+p_2+p_3,\qquad |p_i-N/3|\le N^\theta\quad(1\le i\le 3).
 $$
 
-A successful run ends with `PASS: finite inequalities and integral enclosures only.` The asymptotic estimates, general sumset inequality and compact-group transference argument are proved in the paper.
+The result is unconditional. The threshold $22/41$ lies $5/984$ below $13/24$, so $\theta=0.537$ works. The theorem leaves the endpoint $22/41$ open and gives no effective starting value for $N$.
 
-## Formalization
+## The January 1, 2027 revision
 
-The accompanying release archive `almost-equal-ternary-goldbach-41-75-lean4-v101.tar.gz` formalizes selected components of the paper in Lean 4.35.0 with Mathlib (commit `56a00585`) under the namespace `AlmostEqual`, with exported proofs checked by `lean4export` 3.1.0, Lean's kernel, and `nanoda`. Theorem 1 (`AlmostEqual.VinogradovClaim`) remains open unconditionally in Lean: the archive proves a conditional reduction (`from_prime_models`, `main_reduction`, `from_local_limits`) relying on unproved analytic inputs (`PrimeModels`). The unnumbered compact-group lemma of Section 10.3 (`connected_triples`, `positive_triples`), the unnumbered corollary of Section 11 (`centred_prime`, `squares` under `AlmostEqualPrimes`), and finite sieve, logarithmic cancellation, $p=5/2$ restriction, Mellin polynomial, and lower-mass/interval-linkage estimates (`lower_mass_strict`, `density_margin`, with `bounds.py` matching `verify.py`) are proved in Lean. See `SCOPE.md` inside the archive for the statement-by-statement boundaries.
+The [original paper](https://doi.org/10.5281/zenodo.25848377) was first released on December 31, 2026 with threshold $41/75$. The [preceding revision](https://doi.org/10.5281/zenodo.25855643) retained that threshold. This revision lowers it by $31/3075$. The repository address and concept DOI remain the same.
 
-Because the archive unpacks directly into the current directory, extract it into a fresh subdirectory before checking its checksums, arithmetic enclosures, and stored proof audit:
+The proof combines [Guth and Maynard’s large-values estimate](https://doi.org/10.4007/annals.2026.203.2.6) with a twisted fourth moment in the form of [Evans, Lemma 7.12](https://doi.org/10.1017/S0305004122000251). Sections 4–5 classify the exceptional products and cancel their coefficients in a signed lower weight. Sections 6–8 construct a separate Fourier majorant and bound its mass. Section 9 turns a relative density above $1/3$ into a representation of each target. Section 10 explains the strict inequality at the endpoint. Section 11 records a consequence for primes in centred intervals.
 
-```sh
-mkdir -p lean4 && tar -xzf almost-equal-ternary-goldbach-41-75-lean4-v101.tar.gz -C lean4 && (cd lean4 && sha256sum -c SHA256SUMS && python3 -W error -IB bounds.py && python3 -W error -IB -O bounds.py && python3 -W error -IB audit.py && python3 -W error -IB -O audit.py recheck)
-```
+## Checking the calculation
+
+The [verification script](verify.py) uses the Python standard library and exact integer and rational arithmetic. Run it from the directory containing the paper.
+
+~~~sh
+OMP_NUM_THREADS=1 python3 -I -B -W error verify.py
+~~~
+
+The script checks numerical inequalities in the classification, the finite cancellation coefficients, all 127,154 admissible count vectors for the 827 coefficients of the majorant, and outward bounds for the sieve integrals. In particular it certifies
+
+$$
+3\alpha^- - \alpha^+ > 0.00508139,\qquad
+\alpha^-/\alpha^+ > 0.33390225 > 1/3.
+$$
+
+The final line reads `PASS: finite inequalities, cancellation, signs and integral bounds only.` The general classification, asymptotic estimates and transference argument are proved in the paper. No Lean 4 formalization of the $22/41$ theorem is claimed.
+
+Check the [SHA-256 manifest](SHA256SUMS.txt) before rebuilding the [source](main.tex). The PDF uses the revision date and a source-derived file identifier. The same build was reproduced locally with Tectonic 0.17.0. Other TeX or font distributions may give different PDF bytes.
+
+~~~sh
+shasum -a 256 -c SHA256SUMS.txt
+tectonic main.tex
+~~~
+
+The paper and accompanying files are available under [CC BY 4.0](LICENSE).
