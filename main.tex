@@ -1293,9 +1293,53 @@ for Legendre's conjecture at any exponent below $1/2$. Indeed, the
 distance to either square is asymptotic to $\sqrt x$. The exponents
 in Theorem~\ref{thm:main} are all larger than $1/2$.
 
+\section*{Formalization}
+
+Selected components of this paper are formalized in Lean~4.35.0 with
+Mathlib (commit \texttt{56a00585}) under the namespace
+\texttt{AlmostEqual} in the accompanying archive
+\texttt{almost-\allowbreak equal-\allowbreak ternary-\allowbreak goldbach-\allowbreak 41-\allowbreak 75-\allowbreak lean4-\allowbreak v101.tar.gz},
+with exported proof terms checked by \texttt{lean4export}~3.1.0,
+Lean's kernel, and \texttt{nanoda}.
+Theorem~\ref{thm:main} (\texttt{AlmostEqual.\allowbreak VinogradovClaim})
+remains open unconditionally in Lean: the archive proves a conditional
+reduction
+(\texttt{from\_\allowbreak prime\_\allowbreak models},
+\texttt{main\_\allowbreak reduction}, and
+\texttt{from\_\allowbreak local\_\allowbreak limits}) that depends on unproved analytic
+inputs packaged as \texttt{PrimeModels}.
+Within the manuscript's statements, the unnumbered compact-group lemma
+of Section~10.3 (\texttt{connected\_\allowbreak triples} and
+\texttt{positive\_\allowbreak triples}, for Haar probability on compact
+connected second-countable Borel abelian groups) and the unnumbered
+corollary of Section~11 (\texttt{centred\_\allowbreak prime} and
+\texttt{squares}, assuming \texttt{AlmostEqualPrimes}~\(\theta\))
+are proved in Lean. The archive also formalizes finite sieve
+identities, ordered logarithmic cancellation, the $p=5/2$ restriction
+estimate, Mellin polynomial bounds, lower-mass integration
+(\texttt{lower\_\allowbreak mass\_\allowbreak strict}), and the directed interval
+implication (\texttt{density\_\allowbreak margin}), together with
+\texttt{bounds.py} (byte-identical to \texttt{verify.py}).
+See \texttt{SCOPE.md} inside the archive for the statement-by-statement
+boundaries and remaining analytic obligations.
+
+Because the archive extracts files directly into the target directory,
+unpack it into a fresh subdirectory before checking the checksums, the
+arithmetic enclosures, and the stored proof audit:
+\begin{quote}\scriptsize\ttfamily
+mkdir -p lean4 \&\& \textbackslash\\
+\hspace*{1em}tar -xzf almost-equal-ternary-goldbach-41-75-lean4-v101.tar.gz -C lean4 \&\& \textbackslash\\
+\hspace*{1em}(cd lean4 \&\& sha256sum -c SHA256SUMS \&\& \textbackslash\\
+\hspace*{1.5em}python3 -W error -IB bounds.py \&\& python3 -W error -IB -O bounds.py \&\& \textbackslash\\
+\hspace*{1.5em}python3 -W error -IB audit.py \&\& \textbackslash\\
+\hspace*{1.5em}python3 -W error -IB -O audit.py recheck)
+\end{quote}
+The companion script \texttt{verify.py} runs via
+\texttt{python3 -I -B -W error verify.py}.
+
 \section*{Author Contributions and Use of AI}
 
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \small
